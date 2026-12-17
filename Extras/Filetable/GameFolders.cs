@@ -409,7 +409,7 @@ namespace s3pi.Filetable
         {
             get
             {
-                if (GUID == "") return null;
+                if (!OperatingSystem.IsWindows() || GUID == "") return null;
                 string key = "SOFTWARE" + ((System.Runtime.InteropServices.Marshal.SizeOf(typeof(IntPtr)) != 4) ? @"\Wow6432Node" : "") + @"\Microsoft\Windows\CurrentVersion\Uninstall\" + GUID;
                 using (var rkGame = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(key))
                 {
