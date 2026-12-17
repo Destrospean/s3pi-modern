@@ -777,7 +777,7 @@ namespace s3pi.GenericRCOLResource
             }
             else
             {
-                foreach (AssemblyName assemblyName in Assembly.GetExecutingAssembly().GetReferencedAssemblies())
+                foreach (AssemblyName assemblyName in Assembly.GetEntryAssembly()?.GetReferencedAssemblies() ?? new AssemblyName[0])
                 {
                     //Protect load of DLL
                     try
