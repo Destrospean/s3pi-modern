@@ -777,11 +777,12 @@ namespace s3pi.GenericRCOLResource
             }
             else
             {
-                foreach (Assembly dotNetDll in AppDomain.CurrentDomain.GetAssemblies())
+                foreach (AssemblyName assemblyName in Assembly.GetExecutingAssembly().GetReferencedAssemblies())
                 {
                     //Protect load of DLL
                     try
                     {
+                        Assembly dotNetDll = Assembly.Load(assemblyName);
                         Type[] types = dotNetDll.GetTypes();
                         foreach (Type t in types)
                         {
